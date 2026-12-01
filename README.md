@@ -44,22 +44,28 @@ Existing audio language models typically rely on task-specific fine-tuning to ac
 
 
 ## Architecture
+
 ### MiMo-Audio-Tokenizer
+
 MiMo-Audio-Tokenizer is a 1.2B-parameter Transformer operating at 25 Hz. It employs an eight-layer RVQ stack to generate 200 tokens per second. By jointly optimizing semantic and reconstruction objectives, we train MiMo-Audio-Tokenizer from scratch on a 10-million-hour corpus, achieving superior reconstruction quality and facilitating downstream language modeling.
 
 ![Tokenizer](assets/tokenizer.png)
 
 MiMo-Audio couples a patch encoder, an LLM, and a patch decoder to improve modeling efficiency for high-rate sequences and bridge the length mismatch between speech and text. The patch encoder aggregates four consecutive time steps of RVQ tokens into a single patch, downsampling the sequence to a 6.25 Hz representation for the LLM. The patch decoder autoregressively generates the full 25 Hz RVQ token sequence via a delayed-generation scheme.
+
 ### MiMo-Audio
+
 ![Arch](assets/architecture.png)
 
 ##  Explore MiMo-Audio Now! 🚀🚀🚀
+
 - 🎧 **Try the Hugging Face demo:** [MiMo-Audio Demo](https://huggingface.co/spaces/XiaomiMiMo/mimo_audio_chat)
 - 📰 **Read the Official Blog:** [MiMo-Audio Blog](https://xiaomimimo.github.io/MiMo-Audio-Demo)
 - 📄 **Dive into the Technical Report:** [MiMo-Audio Technical Report](https://github.com/XiaomiMiMo/MiMo-Audio/blob/main/MiMo-Audio-Technical-Report.pdf)
 
 
 ## Model Download
+
 | Models   | 🤗 Hugging Face |
 |-------|-------|
 | MiMo-Audio-Tokenizer | [XiaomiMiMo/MiMo-Audio-Tokenizer](https://huggingface.co/XiaomiMiMo/MiMo-Audio-Tokenizer) |
@@ -117,16 +123,19 @@ Enter the local paths for `MiMo-Audio-Tokenizer` and `MiMo-Audio-7B-Instruct`, t
 ## Inference Scripts
 
 ### Base Model
+
 We provide an example script to explore the **in-context learning** capabilities of `MiMo-Audio-7B-Base`.  
 See: [`inference_example_pretrain.py`](inference_example_pretrain.py)
 
 ### Instruct Model
+
 To try the instruction-tuned model `MiMo-Audio-7B-Instruct`, use the corresponding inference script.  
 See: [`inference_example_sft.py`](inference_example_sft.py)
 
 
 
 ## Evaluation Toolkit
+
 Full evaluation suite are available at 🌐[MiMo-Audio-Eval](https://github.com/XiaomiMiMo/MiMo-Audio-Eval).
 
 
@@ -160,6 +169,8 @@ You are solely responsible for your use of XiaomiMiMo/MiMo-Audio and any outputs
 
 This notice is an informational reminder only and does not amend the applicable model licence or impose additional licence conditions. The permissions granted under that licence remain unaffected. Nothing in this notice restricts uses permitted by applicable law, including applicable exceptions and limitations.
 
-### Usage enquiries and complaints
+### Usage enquiries, complaints and rights reservations
 
-[mimo-legal@xiaomi.com](mailto:mimo-legal@xiaomi.com). For information on submitting a complaint, please visit the https://mimo.xiaomi.com.
+[mimo-legal@xiaomi.com](mailto:mimo-legal@xiaomi.com) for usage enquiries and complaints. For details, please visit https://mimo.xiaomi.com/.
+You may also use the same address to opt out of having your works used for AI training.
+
